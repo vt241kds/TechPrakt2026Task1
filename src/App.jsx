@@ -8,8 +8,25 @@ function App() {
   const addTask = () => {
     if (task.trim() === '') return
 
-    setTasks([...tasks, task])
+    setTasks([
+      ...tasks,
+      {
+        text: task,
+        completed: false
+      }
+    ])
+
     setTask('')
+  }
+
+  const toggleTask = (index) => {
+    setTasks(
+      tasks.map((task, i) =>
+        i === index
+          ? { ...task, completed: !task.completed }
+          : task
+      )
+    )
   }
 
   return (
@@ -29,7 +46,13 @@ function App() {
 
       <ul>
         {tasks.map((task, index) => (
-          <li key={index}>{task}</li>
+          <li
+            key={index}
+            onClick={() => toggleTask(index)}
+            className={task.completed ? 'completed' : ''}
+          >
+            {task.text}
+          </li>
         ))}
       </ul>
     </div>
